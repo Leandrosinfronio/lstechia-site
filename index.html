@@ -1,0 +1,1321 @@
+﻿<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=5.0">
+    <title>LS TECHIA | IA, Sistemas e Automação</title>
+    <link rel="icon" type="image/png" href="/fivecon.png">
+    <link rel="apple-touch-icon" href="/fivecon.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/framer-motion/10.16.4/framer-motion.umd.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap');
+        
+        :root {
+            --bg-dark: #020617;
+            --accent-cyan: #22d3ee;
+            --accent-blue: #3b82f6;
+            --accent-purple: #9333ea;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: #e2e8f0;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-blue), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-mesh {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(34, 211, 238, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(147, 51, 234, 0.05) 0%, transparent 50%);
+        }
+
+        .card-blur {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card-blur:hover {
+            border-color: rgba(34, 211, 238, 0.3);
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+    </style>
+
+<!-- LS TECHIA UNIVERSAL RESPONSIVE START -->
+<style>
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    width: 100%;
+    max-width: 100%;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    margin: 0;
+  }
+
+  img, video, canvas, svg, picture {
+    max-width: 100%;
+    height: auto;
+  }
+
+  iframe, embed, object {
+    max-width: 100%;
+  }
+
+  input, textarea, select, button {
+    font: inherit;
+    max-width: 100%;
+  }
+
+  a, button {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  section, header, footer, main, article, aside {
+    max-width: 100%;
+  }
+
+  p, h1, h2, h3, h4, h5, h6, span, a, button {
+    overflow-wrap: anywhere;
+  }
+
+  .max-w-7xl, .max-w-6xl, .max-w-5xl, .container {
+    width: min(calc(100% - 32px), 1280px) !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  h1, .hero-title {
+    font-size: clamp(2.1rem, 7vw, 5.7rem) !important;
+    line-height: 0.98 !important;
+    letter-spacing: -0.04em !important;
+  }
+
+  h2 {
+    font-size: clamp(1.75rem, 5vw, 3.6rem) !important;
+    line-height: 1.05 !important;
+  }
+
+  h3 {
+    font-size: clamp(1.2rem, 3vw, 2rem) !important;
+    line-height: 1.15 !important;
+  }
+
+  /* Telas muito pequenas: iPhone SE, Android compacto, LG/Moto antigos */
+  @media (max-width: 360px) {
+    .max-w-7xl, .max-w-6xl, .max-w-5xl, .container {
+      width: min(calc(100% - 20px), 1280px) !important;
+    }
+
+    h1, .hero-title {
+      font-size: clamp(1.85rem, 11vw, 2.7rem) !important;
+    }
+
+    h2 {
+      font-size: clamp(1.45rem, 9vw, 2.1rem) !important;
+    }
+
+    section {
+      padding-left: 10px !important;
+      padding-right: 10px !important;
+    }
+
+    .px-6, .px-8, .px-10, .px-12, .px-16, .px-20, .px-24 {
+      padding-left: 0.75rem !important;
+      padding-right: 0.75rem !important;
+    }
+
+    .p-6, .p-8, .p-10, .p-12, .p-16 {
+      padding: 1rem !important;
+    }
+  }
+
+  /* Celulares padrão: Samsung, Motorola, Xiaomi, iPhone */
+  @media (max-width: 480px) {
+    body {
+      font-size: 15px;
+    }
+
+    header {
+      padding-left: 14px !important;
+      padding-right: 14px !important;
+    }
+
+    nav {
+      display: none !important;
+    }
+
+    .grid, [class*="grid-cols-"], 
+    .sm\:grid-cols-2, .md\:grid-cols-2, .md\:grid-cols-3, .md\:grid-cols-4,
+    .lg\:grid-cols-2, .lg\:grid-cols-3, .lg\:grid-cols-4,
+    .xl\:grid-cols-2, .xl\:grid-cols-3, .xl\:grid-cols-4 {
+      grid-template-columns: 1fr !important;
+    }
+
+    .flex {
+      flex-wrap: wrap;
+    }
+
+    .flex-row, .sm\:flex-row, .md\:flex-row, .lg\:flex-row {
+      flex-direction: column !important;
+    }
+
+    .items-start, .md\:items-start, .lg\:items-start {
+      align-items: center !important;
+    }
+
+    .justify-between, .md\:justify-between, .lg\:justify-between {
+      justify-content: center !important;
+    }
+
+    .text-left, .md\:text-left, .lg\:text-left {
+      text-align: center !important;
+    }
+
+    section {
+      padding-left: 14px !important;
+      padding-right: 14px !important;
+      padding-top: 48px !important;
+      padding-bottom: 48px !important;
+      scroll-margin-top: 80px;
+    }
+
+    .gap-8, .gap-10, .gap-12, .gap-16 {
+      gap: 1.25rem !important;
+    }
+
+    .rounded-\[2rem\], .rounded-\[2\.5rem\], .rounded-\[3rem\] {
+      border-radius: 1.25rem !important;
+    }
+
+    .p-8, .p-10, .p-12, .p-14, .p-16 {
+      padding: 1.25rem !important;
+    }
+
+    .px-8, .px-10, .px-12, .px-14, .px-16, .px-20, .px-24 {
+      padding-left: 1rem !important;
+      padding-right: 1rem !important;
+    }
+
+    .py-10, .py-12, .py-14, .py-16, .py-20, .py-24 {
+      padding-top: 2.5rem !important;
+      padding-bottom: 2.5rem !important;
+    }
+
+    .absolute, .fixed {
+      max-width: 100vw;
+    }
+
+    .desktop-only,
+    .floating-card,
+    .hero-floating,
+    [data-desktop-only="true"] {
+      display: none !important;
+    }
+
+    .hero-visual, .hero-device, .mockup, .screen-preview {
+      width: 100% !important;
+      max-width: 100% !important;
+      transform: none !important;
+      margin: 0 auto !important;
+    }
+
+    .text-5xl, .text-6xl, .text-7xl, .text-8xl {
+      font-size: clamp(2rem, 11vw, 3rem) !important;
+      line-height: 1.05 !important;
+    }
+
+    button, .btn, a[class*="px-"] {
+      min-height: 44px;
+      max-width: 100%;
+      white-space: normal !important;
+      text-align: center;
+    }
+
+    footer {
+      padding-left: 14px !important;
+      padding-right: 14px !important;
+      text-align: center !important;
+    }
+  }
+
+  /* Celulares grandes: iPhone Plus/Max, Galaxy Ultra, Moto Edge */
+  @media (min-width: 481px) and (max-width: 767px) {
+    nav {
+      display: none !important;
+    }
+
+    .grid, [class*="grid-cols-"],
+    .md\:grid-cols-2, .md\:grid-cols-3, .md\:grid-cols-4,
+    .lg\:grid-cols-2, .lg\:grid-cols-3, .lg\:grid-cols-4 {
+      grid-template-columns: 1fr !important;
+    }
+
+    .md\:flex-row, .lg\:flex-row {
+      flex-direction: column !important;
+    }
+
+    .text-left, .md\:text-left, .lg\:text-left {
+      text-align: center !important;
+    }
+
+    section {
+      padding-left: 20px !important;
+      padding-right: 20px !important;
+      padding-top: 56px !important;
+      padding-bottom: 56px !important;
+    }
+
+    .desktop-only, .floating-card, .hero-floating, [data-desktop-only="true"] {
+      display: none !important;
+    }
+  }
+
+  /* Tablets pequenos e iPad vertical */
+  @media (min-width: 768px) and (max-width: 1024px) {
+    .grid, [class*="grid-cols-"],
+    .lg\:grid-cols-2, .lg\:grid-cols-3, .lg\:grid-cols-4,
+    .xl\:grid-cols-2, .xl\:grid-cols-3, .xl\:grid-cols-4 {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+
+    .lg\:flex-row {
+      flex-direction: column !important;
+    }
+
+    section {
+      padding-left: 28px !important;
+      padding-right: 28px !important;
+    }
+
+    .desktop-only-large {
+      display: none !important;
+    }
+  }
+
+  /* Tablets horizontais e notebooks pequenos */
+  @media (min-width: 1025px) and (max-width: 1366px) {
+    .max-w-7xl {
+      max-width: 1180px !important;
+    }
+
+    h1, .hero-title {
+      font-size: clamp(3.5rem, 5vw, 5rem) !important;
+    }
+  }
+
+  /* Desktops grandes */
+  @media (min-width: 1536px) {
+    .max-w-7xl {
+      max-width: 1440px !important;
+    }
+  }
+
+  /* Ultra-wide */
+  @media (min-width: 1920px) {
+    .max-w-7xl {
+      max-width: 1640px !important;
+    }
+
+    body {
+      font-size: 18px;
+    }
+  }
+
+  /* iPhone com notch / safe areas */
+  @supports (padding: max(0px)) {
+    body {
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+    }
+  }
+</style>
+<!-- LS TECHIA UNIVERSAL RESPONSIVE END -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- LS TECHIA EXPERIENCE CLEAN FIX START -->
+<style>
+  /* Experiência: volta para layout profissional, sem tudo centralizado */
+  #experiencia {
+    text-align: left !important;
+  }
+
+  #experiencia .max-w-3xl,
+  #experiencia .mb-12 {
+    margin-left: 0 !important;
+    margin-right: auto !important;
+    text-align: left !important;
+  }
+
+  #experiencia h2,
+  #experiencia h3,
+  #experiencia p {
+    word-break: normal !important;
+    overflow-wrap: normal !important;
+    hyphens: none !important;
+  }
+
+  #experiencia h2 {
+    max-width: 980px !important;
+  }
+
+  #experiencia .grid {
+    align-items: stretch !important;
+    justify-items: stretch !important;
+  }
+
+  #experiencia .grid > div {
+    text-align: left !important;
+    min-height: 100% !important;
+  }
+
+  #experiencia .grid > div h3 {
+    font-size: clamp(1.65rem, 2vw, 2.25rem) !important;
+    line-height: 1.08 !important;
+    text-wrap: balance !important;
+  }
+
+  /* Chips de tecnologias: alinhamento natural e bonito */
+  #experiencia .flex.flex-wrap {
+    justify-content: flex-start !important;
+    align-items: center !important;
+    align-content: flex-start !important;
+    gap: 0.75rem !important;
+  }
+
+  #experiencia span.rounded-full {
+    position: static !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+    margin: 0 !important;
+    transform: none !important;
+  }
+
+  #experiencia .text-sm.font-black.uppercase,
+  #experiencia p.text-sm.font-black {
+    text-align: left !important;
+  }
+
+  @media (max-width: 768px) {
+    #experiencia,
+    #experiencia .max-w-3xl,
+    #experiencia .mb-12,
+    #experiencia .grid > div,
+    #experiencia .text-sm.font-black.uppercase,
+    #experiencia p.text-sm.font-black {
+      text-align: center !important;
+    }
+
+    #experiencia .max-w-3xl,
+    #experiencia .mb-12 {
+      margin-left: auto !important;
+      margin-right: auto !important;
+    }
+
+    #experiencia .flex.flex-wrap {
+      justify-content: center !important;
+    }
+
+    #experiencia .grid > div h3 {
+      text-align: center !important;
+    }
+  }
+</style>
+<!-- LS TECHIA EXPERIENCE CLEAN FIX END -->
+
+
+<!-- LS TECHIA HERO TECH BRANDS CSS START -->
+<style>
+  .ls-tech-bg-brands {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .ls-tech-brand {
+    position: absolute;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 72px;
+    padding: 0.42rem 0.75rem;
+    border-radius: 999px;
+    border: 1px solid currentColor;
+    background:
+      radial-gradient(circle at 30% 20%, currentColor 0%, transparent 44%),
+      rgba(2, 6, 23, 0.22);
+    font-weight: 950;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    font-size: clamp(0.58rem, 0.95vw, 1.05rem);
+    opacity: 0.13;
+    filter: drop-shadow(0 0 20px currentColor);
+    mix-blend-mode: screen;
+    backdrop-filter: blur(4px);
+    animation: lsTechFloat 14s ease-in-out infinite;
+    white-space: nowrap;
+  }
+
+  .brand-aws { color: #ff9900; }
+  .brand-microsoft { color: #7fba00; }
+  .brand-megait { color: #38bdf8; opacity: 0.20; }
+  .brand-veeam { color: #00b336; }
+  .brand-ibm { color: #0f62fe; }
+  .brand-google { color: #4285f4; }
+  .brand-vmware { color: #6db33f; }
+  .brand-proxmox { color: #e57000; }
+  .brand-dell { color: #0085c3; }
+  .brand-nutanix { color: #00a3e0; }
+  .brand-hyperv { color: #00a4ef; }
+  .brand-zabbix { color: #d40000; }
+  .brand-linux { color: #facc15; }
+  .brand-windows { color: #00a4ef; }
+
+  .b1 { top: 22%; left: 6%; animation-delay: 0s; }
+  .b2 { top: 62%; left: 9%; animation-delay: -2s; }
+  .b3 { bottom: 12%; right: 12%; animation-delay: -4s; }
+
+  .b4 { top: 28%; right: 6%; animation-delay: -3s; }
+  .b5 { bottom: 22%; right: 10%; animation-delay: -5s; }
+  .b6 { top: 72%; left: 36%; animation-delay: -7s; }
+
+  .b7 { top: 16%; left: 22%; animation-delay: -1s; }
+  .b8 { top: 46%; right: 24%; animation-delay: -6s; }
+  .b9 { bottom: 18%; left: 26%; animation-delay: -9s; }
+  .b10 { bottom: 9%; right: 34%; animation-delay: -11s; }
+
+  .b11 { top: 38%; left: 3%; animation-delay: -4s; }
+  .b12 { bottom: 32%; right: 4%; animation-delay: -8s; }
+
+  .b13 { top: 12%; right: 28%; animation-delay: -5s; }
+  .b14 { bottom: 16%; left: 7%; animation-delay: -10s; }
+
+  .b15 { top: 52%; left: 14%; animation-delay: -6s; }
+  .b16 { bottom: 36%; right: 19%; animation-delay: -12s; }
+
+  .b17 { top: 72%; right: 7%; animation-delay: -2s; }
+  .b18 { top: 68%; left: 18%; animation-delay: -7s; }
+  .b19 { top: 18%; right: 14%; animation-delay: -9s; }
+  .b20 { bottom: 8%; left: 16%; animation-delay: -13s; }
+  .b21 { top: 42%; right: 3%; animation-delay: -1s; }
+  .b22 { bottom: 26%; left: 3%; animation-delay: -14s; }
+  .b23 { bottom: 42%; left: 32%; animation-delay: -15s; }
+  .b24 { top: 8%; left: 40%; animation-delay: -16s; }
+
+  @keyframes lsTechFloat {
+    0%, 100% {
+      transform: translate3d(0, 0, 0) scale(1);
+      opacity: 0.10;
+    }
+
+    50% {
+      transform: translate3d(14px, -18px, 0) scale(1.05);
+      opacity: 0.24;
+    }
+  }
+
+  #inicio > *:not(.ls-tech-bg-brands),
+  section#inicio > *:not(.ls-tech-bg-brands) {
+    position: relative;
+    z-index: 3;
+  }
+
+  @media (max-width: 768px) {
+    .ls-tech-brand {
+      font-size: 0.55rem !important;
+      padding: 0.28rem 0.48rem;
+      opacity: 0.08;
+    }
+
+    .brand-megait {
+      opacity: 0.15;
+    }
+
+    .b1 { top: 12%; left: 4%; }
+    .b4 { top: 14%; right: 4%; }
+    .b7 { top: 24%; left: 7%; }
+    .b8 { bottom: 18%; right: 8%; }
+    .b11 { bottom: 15%; left: 5%; }
+    .b13 { top: 34%; right: 8%; }
+
+    .b2, .b3, .b5, .b6, .b9, .b10,
+    .b12, .b14, .b15, .b16, .b17, .b18,
+    .b19, .b20, .b21, .b22, .b23, .b24 {
+      display: none;
+    }
+  }
+</style>
+<!-- LS TECHIA HERO TECH BRANDS CSS END -->
+
+
+<!-- LS TECHIA TECH LINKS FIX START -->
+<style>
+  #experiencia a.rounded-full {
+    cursor: pointer !important;
+    text-decoration: none !important;
+    transition: transform .2s ease, filter .2s ease, background .2s ease, border-color .2s ease;
+  }
+
+  #experiencia a.rounded-full:hover {
+    transform: translateY(-2px) scale(1.03) !important;
+    filter: brightness(1.25) drop-shadow(0 0 14px currentColor) !important;
+  }
+
+  #experiencia a.rounded-full:focus-visible {
+    outline: 2px solid rgba(34, 211, 238, .75);
+    outline-offset: 3px;
+  }
+</style>
+<!-- LS TECHIA TECH LINKS FIX END -->
+
+
+<!-- LS TECHIA TECH BLOCK FINAL CSS START -->
+<style>
+  .tech-chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .tech-chip-row-second {
+    padding-top: 0.15rem;
+  }
+
+  .tech-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    padding: 0.7rem 1.2rem;
+    border-radius: 999px;
+    font-size: 0.92rem;
+    font-weight: 900;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: transform .2s ease, filter .2s ease, background .2s ease;
+  }
+
+  .tech-chip:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.2) drop-shadow(0 0 12px currentColor);
+  }
+
+  .chip-veeam { color:#00B336; border:1px solid rgba(0,179,54,.45); background:rgba(0,179,54,.10); }
+  .chip-ibm { color:#78A9FF; border:1px solid rgba(15,98,254,.45); background:rgba(15,98,254,.12); }
+  .chip-microsoft { color:#9BE22D; border:1px solid rgba(127,186,0,.45); background:rgba(127,186,0,.12); }
+  .chip-google { color:#8AB4F8; border:1px solid rgba(66,133,244,.45); background:rgba(66,133,244,.12); }
+  .chip-aws { color:#FFB84D; border:1px solid rgba(255,153,0,.45); background:rgba(255,153,0,.12); }
+  .chip-nutanix { color:#5AD7FF; border:1px solid rgba(0,163,224,.45); background:rgba(0,163,224,.12); }
+  .chip-dell { color:#5CC9FF; border:1px solid rgba(0,133,195,.45); background:rgba(0,133,195,.12); }
+  .chip-proxmox { color:#FFA64D; border:1px solid rgba(229,112,0,.45); background:rgba(229,112,0,.12); }
+  .chip-hyperv { color:#63D6FF; border:1px solid rgba(0,164,239,.45); background:rgba(0,164,239,.12); }
+  .chip-vmware { color:#9FE870; border:1px solid rgba(109,179,63,.45); background:rgba(109,179,63,.12); }
+  .chip-linux { color:#FDE68A; border:1px solid rgba(250,204,21,.45); background:rgba(250,204,21,.12); }
+  .chip-windows { color:#7DD3FC; border:1px solid rgba(0,164,239,.45); background:rgba(0,164,239,.12); }
+  .chip-zabbix { color:#F87171; border:1px solid rgba(212,0,0,.45); background:rgba(212,0,0,.12); }
+
+  @media (max-width: 768px) {
+    .tech-chip-row {
+      justify-content: center;
+    }
+
+    .tech-chip {
+      min-height: 38px;
+      padding: 0.6rem 0.9rem;
+      font-size: 0.78rem;
+    }
+  }
+</style>
+<!-- LS TECHIA TECH BLOCK FINAL CSS END -->
+
+</head>
+<body>
+    <canvas id="neuralCanvas"></canvas>
+    <div class="hero-mesh"></div>
+
+    <header class="fixed top-0 w-full z-50 border-b border-white/5 bg-black/40 backdrop-blur-xl">
+        <nav class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <button onclick="scrollToSection('inicio')" class="flex items-center" aria-label="Voltar para o início">
+                    <img src="/fivecon.png" alt="LS TECHIA" class="h-14 w-auto object-contain hover:opacity-90 transition-opacity" />
+                </button>
+            </div>
+            
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-400">
+                <a href="javascript:void(0)" onclick="scrollToSection('inicio')" class="hover:text-cyan-400 transition-colors">Início</a>
+                <a href="javascript:void(0)" onclick="scrollToSection('solucoes')" class="hover:text-cyan-400 transition-colors">Soluções</a>
+                <a href="javascript:void(0)" onclick="scrollToSection('projetos')" class="hover:text-cyan-400 transition-colors">Projetos</a>
+                <a href="javascript:void(0)" onclick="scrollToSection('experiencia')" class="hover:text-cyan-400 transition-colors">Experiência</a>
+                <a href="https://www.megait.com.br/" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-400 transition-colors">Parceiro</a>
+                <a href="javascript:void(0)" onclick="scrollToSection('contato')" class="hover:text-cyan-400 transition-colors">Contato</a>
+            </div>
+
+            <a href="https://api.whatsapp.com/send/?phone=5561992411758&text&type=phone_number&app_absent=0" class="bg-emerald-600 hover:bg-emerald-500 text-white px-6 py-2.5 rounded-full text-sm font-bold transition-all shadow-lg shadow-emerald-900/20">
+                WhatsApp
+            </a>
+        </nav>
+    </header>
+
+    <main class="relative z-10">
+        <section id="inicio" class="pt-48 pb-32 px-6">
+
+<!-- LS TECHIA HERO TECH BRANDS START -->
+<div class="ls-tech-bg-brands" aria-hidden="true">
+  <a class="ls-tech-brand brand-aws b1" href="https://aws.amazon.com/" target="_blank" rel="noopener noreferrer" aria-label="AWS - site oficial">AWS</a>
+  <a class="ls-tech-brand brand-aws b2" href="https://aws.amazon.com/" target="_blank" rel="noopener noreferrer" aria-label="AWS - site oficial">AWS</a>
+  <a class="ls-tech-brand brand-aws b3" href="https://aws.amazon.com/" target="_blank" rel="noopener noreferrer" aria-label="AWS - site oficial">AWS</a>
+
+  <a class="ls-tech-brand brand-microsoft b4" href="https://www.microsoft.com/" target="_blank" rel="noopener noreferrer" aria-label="MICROSOFT - site oficial">MICROSOFT</a>
+  <a class="ls-tech-brand brand-microsoft b5" href="https://www.microsoft.com/" target="_blank" rel="noopener noreferrer" aria-label="MICROSOFT - site oficial">MICROSOFT</a>
+  <a class="ls-tech-brand brand-microsoft b6" href="https://www.microsoft.com/" target="_blank" rel="noopener noreferrer" aria-label="MICROSOFT - site oficial">MICROSOFT</a>
+
+  <span class="ls-tech-brand brand-megait b7">MEGA IT</span>
+  <span class="ls-tech-brand brand-megait b8">MEGA IT</span>
+  <span class="ls-tech-brand brand-megait b9">MEGA IT</span>
+  <span class="ls-tech-brand brand-megait b10">MEGA IT</span>
+
+  <a class="ls-tech-brand brand-veeam b11" href="https://www.veeam.com/" target="_blank" rel="noopener noreferrer" aria-label="VEEAM - site oficial">VEEAM</a>
+  <a class="ls-tech-brand brand-veeam b12" href="https://www.veeam.com/" target="_blank" rel="noopener noreferrer" aria-label="VEEAM - site oficial">VEEAM</a>
+
+  <a class="ls-tech-brand brand-ibm b13" href="https://www.ibm.com/" target="_blank" rel="noopener noreferrer" aria-label="IBM - site oficial">IBM</a>
+  <a class="ls-tech-brand brand-ibm b14" href="https://www.ibm.com/" target="_blank" rel="noopener noreferrer" aria-label="IBM - site oficial">IBM</a>
+
+  <a class="ls-tech-brand brand-google b15" href="https://cloud.google.com/" target="_blank" rel="noopener noreferrer" aria-label="GOOGLE CLOUD - site oficial">GOOGLE CLOUD</a>
+  <a class="ls-tech-brand brand-google b16" href="https://cloud.google.com/" target="_blank" rel="noopener noreferrer" aria-label="GOOGLE CLOUD - site oficial">GOOGLE CLOUD</a>
+
+  <a class="ls-tech-brand brand-vmware b17" href="https://www.vmware.com/" target="_blank" rel="noopener noreferrer" aria-label="VMWARE - site oficial">VMWARE</a>
+  <a class="ls-tech-brand brand-proxmox b18" href="https://www.proxmox.com/" target="_blank" rel="noopener noreferrer" aria-label="PROXMOX - site oficial">PROXMOX</a>
+  <a class="ls-tech-brand brand-dell b19" href="https://www.dell.com/" target="_blank" rel="noopener noreferrer" aria-label="DELL EMC - site oficial">DELL EMC</a>
+  <a class="ls-tech-brand brand-nutanix b20" href="https://www.nutanix.com/" target="_blank" rel="noopener noreferrer" aria-label="NUTANIX - site oficial">NUTANIX</a>
+  <a class="ls-tech-brand brand-hyperv b21" href="https://learn.microsoft.com/pt-br/windows-server/virtualization/hyper-v/overview" target="_blank" rel="noopener noreferrer" aria-label="HYPER-V - site oficial">HYPER-V</a>
+  <a class="ls-tech-brand brand-zabbix b22" href="https://www.zabbix.com/" target="_blank" rel="noopener noreferrer" aria-label="ZABBIX - site oficial">ZABBIX</a>
+  <a class="ls-tech-brand brand-linux b23" href="https://www.linuxfoundation.org/" target="_blank" rel="noopener noreferrer" aria-label="LINUX - site oficial">LINUX</a>
+  <a class="ls-tech-brand brand-windows b24" href="https://www.microsoft.com/windows-server" target="_blank" rel="noopener noreferrer" aria-label="WINDOWS SERVER - site oficial">WINDOWS SERVER</a>
+</div>
+<!-- LS TECHIA HERO TECH BRANDS END -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            <div class="max-w-5xl mx-auto text-center">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-bold uppercase tracking-widest mb-10">
+                    Soluções inteligentes para negócios digitais
+                </div>
+                
+                <h1 class="text-5xl md:text-8xl font-black text-white mb-8 tracking-tight leading-[1.1]">
+                    Tecnologia, IA e <br />
+                    <span class="gradient-text text-glow">automação real</span>
+                </h1>
+
+                <p class="text-slate-400 text-lg md:text-xl max-w-3xl mx-auto mb-12 leading-relaxed">
+                    A LS TECHIA desenvolve sistemas robustos, CRMs White Label e soluções personalizadas com inteligência artificial para escalar o seu negócio.
+                </p>
+
+                <div class="flex flex-wrap justify-center gap-6">
+                    <a href="javascript:void(0)" onclick="scrollToSection('projetos')" class="px-10 py-4 bg-white text-black font-black rounded-2xl hover:bg-cyan-400 transition-all shadow-xl shadow-white/5">
+                        Conhecer Projetos
+                    </a>
+                    <a href="https://api.whatsapp.com/send/?phone=5561992411758&text&type=phone_number&app_absent=0" class="px-10 py-4 bg-slate-900 border border-white/10 font-bold rounded-2xl hover:bg-slate-800 transition-all text-white">
+                        Falar com a LS TECHIA
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section id="solucoes" class="py-24 px-6">
+            <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="card-blur p-10 rounded-[2.5rem]">
+                    <div class="text-cyan-400 mb-6 text-3xl font-bold">01</div>
+                    <h3 class="text-2xl font-bold text-white mb-4">Sistemas Web</h3>
+                    <p class="text-slate-400 leading-relaxed">Desenvolvimento de plataformas escaláveis, dashboards e painéis administrativos sob medida.</p>
+                </div>
+                <div class="card-blur p-10 rounded-[2.5rem]">
+                    <div class="text-purple-400 mb-6 text-3xl font-bold">02</div>
+                    <h3 class="text-2xl font-bold text-white mb-4">Inteligência Artificial</h3>
+                    <p class="text-slate-400 leading-relaxed">Integração com LLMs, criação de agentes autônomos e automações inteligentes de processos.</p>
+                </div>
+                <div class="card-blur p-10 rounded-[2.5rem]">
+                    <div class="text-blue-400 mb-6 text-3xl font-bold">03</div>
+                    <h3 class="text-2xl font-bold text-white mb-4">CRM White Label</h3>
+                    <p class="text-slate-400 leading-relaxed">Software pronto para ser comercializado com a sua própria identidade visual e marca.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="projetos" class="py-32 px-6">
+            <div class="max-w-7xl mx-auto">
+                <h2 class="text-4xl md:text-6xl font-black text-white mb-16 tracking-tighter uppercase">Projetos <br/><span class="text-cyan-500">em destaque</span></h2>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+                    <div class="card-blur p-8 rounded-[3rem] group">
+                        <div class="flex justify-between items-start mb-8">
+                            <span class="px-4 py-1 bg-cyan-500/10 text-cyan-400 text-[10px] font-black rounded-full border border-cyan-500/20 uppercase tracking-widest">SaaS / B2B</span>
+                            <span class="text-emerald-400 text-[10px] font-bold">● ONLINE</span>
+                        </div>
+                        <h3 class="text-3xl font-bold text-white mb-4">LS TECHIA Beauty CRM</h3>
+                        <p class="text-slate-400 text-sm mb-10 leading-relaxed">Gestão completa para salões de beleza, domínios personalizados e financeiro integrado.</p>
+                        <a href="https://beleza.lstechia.com.br/" target="_blank" class="flex items-center justify-center gap-2 w-full py-4 bg-white/5 hover:bg-white hover:text-black rounded-2xl font-black transition-all">
+                            ACESSAR CRM
+                        </a>
+                    </div>
+
+                    <div class="card-blur p-8 rounded-[3rem] group">
+                        <div class="flex justify-between items-start mb-8">
+                            <span class="px-4 py-1 bg-purple-500/10 text-purple-400 text-[10px] font-black rounded-full border border-purple-500/20 uppercase tracking-widest">Sistemas Web</span>
+                            <span class="text-emerald-400 text-[10px] font-bold">● ONLINE</span>
+                        </div>
+                        <h3 class="text-3xl font-bold text-white mb-4">Sistema para Salões</h3>
+                        <p class="text-slate-400 text-sm mb-10 leading-relaxed">Plataforma de agendamento e serviços com painel de gestão simplificado.</p>
+                        <a href="https://salao.lstechia.com.br/" target="_blank" class="flex items-center justify-center gap-2 w-full py-4 bg-white/5 hover:bg-white hover:text-black rounded-2xl font-black transition-all">
+                            VER PROJETO
+                        </a>
+                    </div>
+
+                    <div class="card-blur p-8 rounded-[3rem] group">
+                        <div class="flex justify-between items-start mb-8">
+                            <span class="px-4 py-1 bg-blue-500/10 text-blue-400 text-[10px] font-black rounded-full border border-blue-500/20 uppercase tracking-widest">Inteligência</span>
+                            <span class="text-emerald-400 text-[10px] font-bold">● ONLINE</span>
+                        </div>
+                        <h3 class="text-3xl font-bold text-white mb-4">LS OSINT Intelligence</h3>
+                        <p class="text-slate-400 text-sm mb-10 leading-relaxed">Ferramenta de investigação digital e análise de dados públicos automatizada.</p>
+                        <a href="https://osint.lstechia.com.br/login" target="_blank" class="flex items-center justify-center gap-2 w-full py-4 bg-white/5 hover:bg-white hover:text-black rounded-2xl font-black transition-all">
+                            ACESSAR PLATAFORMA
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+<!-- LS TECHIA EXPERIENCE START -->
+<section id="experiencia" class="relative overflow-hidden py-24">
+  <div class="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(34,211,238,0.12),transparent_28%),radial-gradient(circle_at_80%_40%,rgba(34,197,94,0.10),transparent_26%)]"></div>
+
+  <div class="relative z-10 mx-auto max-w-7xl px-6">
+    <div class="mb-12 max-w-3xl">
+      <p class="mb-4 text-sm font-black uppercase tracking-[0.35em] text-cyan-300">Experiência técnica</p>
+      <h2 class="text-4xl font-black tracking-tight text-white md:text-6xl">
+        Infraestrutura, IA, segurança e sistemas em produção.
+      </h2>
+      <p class="mt-6 text-lg leading-relaxed text-slate-300">
+        Experiência prática em ambientes corporativos, infraestrutura, redes, virtualização, backup, segurança, automação e desenvolvimento de soluções com IA.
+      </p>
+    </div>
+
+    <div class="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+      <div class="rounded-3xl border border-white/10 bg-white/[0.04] p-6 shadow-2xl shadow-cyan-500/5 backdrop-blur">
+        <div class="mb-4 text-3xl">🧠</div>
+        <h3 class="text-xl font-black text-white">IA & Automação</h3>
+        <p class="mt-3 text-sm leading-relaxed text-slate-400">
+          Criação de agentes, automações, chatbots, integrações com WhatsApp, n8n, APIs e fluxos inteligentes para negócios digitais.
+        </p>
+      </div>
+
+      <div class="rounded-3xl border border-white/10 bg-white/[0.04] p-6 shadow-2xl shadow-emerald-500/5 backdrop-blur">
+        <div class="mb-4 text-3xl">🛡️</div>
+        <h3 class="text-xl font-black text-white">Cibersegurança</h3>
+        <p class="mt-3 text-sm leading-relaxed text-slate-400">
+          Pós em cibersegurança e gestão de riscos, com foco em proteção, boas práticas, análise de exposição e segurança aplicada.
+        </p>
+      </div>
+
+      <div class="rounded-3xl border border-white/10 bg-white/[0.04] p-6 shadow-2xl shadow-blue-500/5 backdrop-blur">
+        <div class="mb-4 text-3xl">☁️</div>
+        <h3 class="text-xl font-black text-white">Cloud & Infra</h3>
+        <p class="mt-3 text-sm leading-relaxed text-slate-400">
+          Vivência com Windows/Linux Server, AWS, Office 365, DNS, VPS, Docker,  Proxy Manager, SSL e deploy de aplicações.
+        </p>
+      </div>
+
+      <div class="rounded-3xl border border-white/10 bg-white/[0.04] p-6 shadow-2xl shadow-purple-500/5 backdrop-blur">
+        <div class="mb-4 text-3xl">🖥️</div>
+        <h3 class="text-xl font-black text-white">Virtualização & Backup</h3>
+        <p class="mt-3 text-sm leading-relaxed text-slate-400">
+          Experiência com VMware, Hyper-V, Proxmox, Veeam Backup, estratégias de recuperação e ambientes de alta disponibilidade.
+        </p>
+      </div>
+    </div>
+
+    
+<div class="mt-8 rounded-[2rem] border border-cyan-400/15 bg-slate-950/60 p-6 backdrop-blur">
+  <p class="text-sm font-black uppercase tracking-[0.30em] text-cyan-300">
+    Tecnologias no Ecossistema
+  </p>
+
+  <div class="mt-6 flex flex-col gap-4">
+    <div class="tech-chip-row">
+      <a href="https://www.veeam.com/" target="_blank" rel="noopener noreferrer" class="tech-chip chip-veeam">VEEAM</a>
+      <a href="https://www.ibm.com/" target="_blank" rel="noopener noreferrer" class="tech-chip chip-ibm">IBM</a>
+      <a href="https://www.microsoft.com/" target="_blank" rel="noopener noreferrer" class="tech-chip chip-microsoft">MICROSOFT</a>
+      <a href="https://cloud.google.com/" target="_blank" rel="noopener noreferrer" class="tech-chip chip-google">GOOGLE CLOUD</a>
+      <a href="https://aws.amazon.com/" target="_blank" rel="noopener noreferrer" class="tech-chip chip-aws">AWS</a>
+      <a href="https://www.nutanix.com/" target="_blank" rel="noopener noreferrer" class="tech-chip chip-nutanix">NUTANIX</a>
+      <a href="https://www.dell.com/" target="_blank" rel="noopener noreferrer" class="tech-chip chip-dell">DELL EMC</a>
+      <a href="https://www.proxmox.com/" target="_blank" rel="noopener noreferrer" class="tech-chip chip-proxmox">PROXMOX</a>
+      <a href="https://learn.microsoft.com/pt-br/windows-server/virtualization/hyper-v/overview" target="_blank" rel="noopener noreferrer" class="tech-chip chip-hyperv">HYPER-V</a>
+    </div>
+
+    <div class="tech-chip-row tech-chip-row-second">
+      <a href="https://www.vmware.com/" target="_blank" rel="noopener noreferrer" class="tech-chip chip-vmware">VMWARE</a>
+      <a href="https://www.linuxfoundation.org/" target="_blank" rel="noopener noreferrer" class="tech-chip chip-linux">LINUX</a>
+      <a href="https://www.microsoft.com/windows-server" target="_blank" rel="noopener noreferrer" class="tech-chip chip-windows">WINDOWS SERVER</a>
+      <a href="https://www.zabbix.com/" target="_blank" rel="noopener noreferrer" class="tech-chip chip-zabbix">ZABBIX</a>
+    </div>
+  </div>
+</div>
+
+  </div>
+</section>
+<!-- LS TECHIA EXPERIENCE END -->
+
+<footer id="contato" class="py-20 px-6 border-t border-white/5 bg-black/50">
+            <div class="max-w-7xl mx-auto text-center">
+                <div class="text-3xl font-bold text-white mb-6">LS TECHIA</div>
+                <p class="text-slate-500 text-sm mb-10 max-w-md mx-auto">Soluções inteligentes que transformam processos em lucro e automação em liberdade.</p>
+                <div class="flex justify-center gap-8 mb-12">
+                    <a href="javascript:void(0)" onclick="scrollToSection('projetos')" class="text-xs font-bold text-slate-400 hover:text-white uppercase tracking-widest">Projetos</a>
+                    <a href="javascript:void(0)" onclick="scrollToSection('solucoes')" class="text-xs font-bold text-slate-400 hover:text-white uppercase tracking-widest">Soluções</a>
+                    <a href="https://api.whatsapp.com/send/?phone=5561992411758&text&type=phone_number&app_absent=0" class="text-xs font-bold text-slate-400 hover:text-white uppercase tracking-widest">Contato</a>
+                </div>
+                <div class="text-[10px] font-medium text-slate-600 uppercase tracking-[0.4em]">
+                    
+                </div>
+            </div>
+        
+    <div class="mt-6 flex flex-wrap items-center justify-center gap-4 text-sm text-slate-400">
+      <a href="https://www.linkedin.com/in/leandrosinfronio/" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-400 transition-colors">
+        
+      </a>
+      <a href="https://www.megait.com.br/" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-400 transition-colors">
+        
+      </a>
+    </div>
+    
+
+
+
+
+<!-- LS TECHIA FOOTER ICONS START -->
+<div class="mt-10 flex items-center justify-center gap-4">
+  <a href="https://www.linkedin.com/in/leandrosinfronio/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"
+     class="grid h-12 w-12 place-items-center rounded-2xl border border-white/10 bg-white/5 text-cyan-300 transition hover:-translate-y-1 hover:border-cyan-400/60 hover:bg-cyan-400/10">
+    <svg viewBox="0 0 24 24" class="h-5 w-5 fill-current" aria-hidden="true">
+      <path d="M4.98 3.5C4.98 4.88 3.86 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8h4V24h-4V8zm7.5 0h3.8v2.2h.1c.5-1 1.9-2.4 4-2.4 4.2 0 5 2.8 5 6.4V24h-4v-8.7c0-2.1 0-4.7-2.9-4.7s-3.3 2.2-3.3 4.5V24h-4V8z"/>
+    </svg>
+  </a>
+
+  <a href="https://api.whatsapp.com/send/?phone=5561992411758&text&type=phone_number&app_absent=0" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"
+     class="grid h-12 w-12 place-items-center rounded-2xl border border-white/10 bg-white/5 text-emerald-300 transition hover:-translate-y-1 hover:border-emerald-400/60 hover:bg-emerald-400/10">
+    <svg viewBox="0 0 24 24" class="h-5 w-5 fill-current" aria-hidden="true">
+      <path d="M20.52 3.48A11.86 11.86 0 0 0 12.05 0C5.5 0 .18 5.32.18 11.87c0 2.1.55 4.15 1.6 5.96L0 24l6.34-1.66a11.86 11.86 0 0 0 5.7 1.45h.01c6.55 0 11.87-5.32 11.87-11.87 0-3.17-1.23-6.15-3.4-8.44zM12.05 21.8h-.01a9.85 9.85 0 0 1-5.02-1.38l-.36-.22-3.76.99 1-3.67-.24-.38a9.83 9.83 0 0 1-1.5-5.27C2.16 6.42 6.6 1.98 12.06 1.98a9.82 9.82 0 0 1 6.98 2.9 9.8 9.8 0 0 1 2.9 6.99c0 5.45-4.44 9.89-9.89 9.89zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.48-1.75-1.65-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.5s1.07 2.9 1.22 3.1c.15.2 2.1 3.2 5.08 4.48.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35z"/>
+    </svg>
+  </a>
+
+  <a href="tel:+5561992411758" aria-label="Telefone"
+     class="grid h-12 w-12 place-items-center rounded-2xl border border-white/10 bg-white/5 text-blue-300 transition hover:-translate-y-1 hover:border-blue-400/60 hover:bg-blue-400/10">
+    <svg viewBox="0 0 24 24" class="h-5 w-5 fill-current" aria-hidden="true">
+      <path d="M6.62 10.79a15.46 15.46 0 0 0 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.61 21 3 13.39 3 4c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.24.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+    </svg>
+  </a>
+
+  <a href="mailto:lstechia@gmail.com" aria-label="E-mail"
+     class="grid h-12 w-12 place-items-center rounded-2xl border border-white/10 bg-white/5 text-purple-300 transition hover:-translate-y-1 hover:border-purple-400/60 hover:bg-purple-400/10">
+    <svg viewBox="0 0 24 24" class="h-5 w-5 fill-current" aria-hidden="true">
+      <path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
+    </svg>
+  </a>
+
+  <a href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="GitHub"
+     class="grid h-12 w-12 place-items-center rounded-2xl border border-white/10 bg-white/5 text-slate-200 transition hover:-translate-y-1 hover:border-white/60 hover:bg-white/10">
+    <svg viewBox="0 0 24 24" class="h-5 w-5 fill-current" aria-hidden="true">
+      <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.1 3.29 9.42 7.86 10.95.58.1.79-.25.79-.56v-2.02c-3.2.7-3.87-1.38-3.87-1.38-.53-1.34-1.3-1.7-1.3-1.7-1.06-.72.08-.7.08-.7 1.17.08 1.79 1.2 1.79 1.2 1.04 1.78 2.73 1.27 3.4.97.1-.75.4-1.27.73-1.56-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.2-3.08-.12-.3-.52-1.46.11-3.04 0 0 .98-.31 3.2 1.18a11.1 11.1 0 0 1 5.84 0c2.22-1.5 3.2-1.18 3.2-1.18.63 1.58.23 2.75.11 3.04.75.8 1.2 1.83 1.2 3.08 0 4.42-2.69 5.38-5.25 5.67.42.36.78 1.06.78 2.14v3.16c0 .31.21.67.8.56A11.52 11.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>
+    </svg>
+  </a>
+
+</div>
+
+<p class="mt-8 text-center text-xs uppercase tracking-[0.35em] text-slate-500">
+  © 2026 LS TECHIA. Todos os direitos reservados.
+</p>
+<!-- LS TECHIA FOOTER ICONS END -->
+
+</footer>
+    </main>
+
+    <script>
+        const canvas = document.getElementById('neuralCanvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.vx = (Math.random() - 0.5) * 0.5;
+                this.vy = (Math.random() - 0.5) * 0.5;
+            }
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+                if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+            }
+        }
+
+        function init() {
+            resize();
+            particles = Array.from({ length: 80 }, () => new Particle());
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.strokeStyle = 'rgba(34, 211, 238, 0.08)';
+            ctx.fillStyle = 'rgba(34, 211, 238, 0.2)';
+            
+            particles.forEach((p, i) => {
+                p.update();
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, 1.2, 0, Math.PI * 2);
+                ctx.fill();
+                
+                for (let j = i + 1; j < particles.length; j++) {
+                    const p2 = particles[j];
+                    const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+                    if (dist < 150) {
+                        ctx.lineWidth = 1 - dist/150;
+                        ctx.beginPath();
+                        ctx.moveTo(p.x, p.y);
+                        ctx.lineTo(p2.x, p2.y);
+                        ctx.stroke();
+                    }
+                }
+            });
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', resize);
+        init();
+        animate();
+    </script>
+
+<script>
+  function scrollToSection(id) {
+    document.getElementById(id)?.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+
+    history.replaceState(null, "", window.location.pathname);
+  }
+</script>
+\n
+
+
+
+<!-- LS TECHIA AI WIDGET START -->
+<style>
+  .ls-ai-button {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 9999;
+    width: 66px;
+    height: 66px;
+    border-radius: 999px;
+    border: 1px solid rgba(34,211,238,.55);
+    background: linear-gradient(135deg, #22c55e, #06b6d4);
+    color: #031018;
+    font-weight: 950;
+    box-shadow: 0 18px 45px rgba(6,182,212,.32);
+    cursor: pointer;
+  }
+
+  .ls-ai-panel {
+    position: fixed;
+    right: 22px;
+    bottom: 100px;
+    z-index: 9999;
+    width: min(400px, calc(100vw - 28px));
+    height: 540px;
+    max-height: calc(100vh - 130px);
+    display: none;
+    flex-direction: column;
+    border-radius: 28px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,.12);
+    background: rgba(2,6,23,.95);
+    color: white;
+    box-shadow: 0 24px 80px rgba(0,0,0,.50);
+    backdrop-filter: blur(18px);
+  }
+
+  .ls-ai-panel.open { display: flex; }
+
+  .ls-ai-header {
+    padding: 18px;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+    background: linear-gradient(135deg, rgba(34,211,238,.14), rgba(34,197,94,.10));
+  }
+
+  .ls-ai-close {
+    float: right;
+    background: transparent;
+    color: #94a3b8;
+    border: 0;
+    font-size: 20px;
+    cursor: pointer;
+  }
+
+  .ls-ai-header strong {
+    display: block;
+    font-size: 15px;
+  }
+
+  .ls-ai-header span {
+    display: block;
+    margin-top: 4px;
+    color: #94a3b8;
+    font-size: 12px;
+  }
+
+  .ls-ai-messages {
+    flex: 1;
+    padding: 16px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .ls-ai-msg {
+    max-width: 88%;
+    padding: 11px 13px;
+    border-radius: 16px;
+    font-size: 13px;
+    line-height: 1.45;
+    white-space: pre-wrap;
+  }
+
+  .ls-ai-msg.bot {
+    align-self: flex-start;
+    background: rgba(255,255,255,.08);
+    color: #e2e8f0;
+  }
+
+  .ls-ai-msg.user {
+    align-self: flex-end;
+    background: linear-gradient(135deg, #22c55e, #06b6d4);
+    color: #031018;
+    font-weight: 700;
+  }
+
+  .ls-ai-form {
+    display: flex;
+    gap: 8px;
+    padding: 14px;
+    border-top: 1px solid rgba(255,255,255,.08);
+  }
+
+  .ls-ai-input {
+    flex: 1;
+    border: 1px solid rgba(255,255,255,.12);
+    background: rgba(255,255,255,.06);
+    color: white;
+    border-radius: 14px;
+    padding: 12px;
+    outline: none;
+    font-size: 13px;
+  }
+
+  .ls-ai-send {
+    border: 0;
+    border-radius: 14px;
+    padding: 0 15px;
+    background: #22c55e;
+    color: #031018;
+    font-weight: 900;
+    cursor: pointer;
+  }
+
+  @media (max-width: 480px) {
+    .ls-ai-button {
+      width: 58px;
+      height: 58px;
+      right: 16px;
+      bottom: 16px;
+    }
+
+    .ls-ai-panel {
+      right: 14px;
+      bottom: 84px;
+      height: 480px;
+    }
+  }
+</style>
+
+<button class="ls-ai-button" id="lsAiButton" aria-label="Abrir assistente IA">IA</button>
+
+<div class="ls-ai-panel" id="lsAiPanel">
+  <div class="ls-ai-header">
+    <button class="ls-ai-close" id="lsAiClose" aria-label="Fechar">×</button>
+    <strong>Assistente LS TECHIA</strong>
+    <span>IA, automação, CRM, sites, infraestrutura e segurança.</span>
+  </div>
+
+  <div class="ls-ai-messages" id="lsAiMessages">
+    <div class="ls-ai-msg bot">Olá! Sou a assistente virtual da LS TECHIA. Posso te ajudar a conhecer nossas soluções em IA, automação, CRM, sites, infraestrutura e segurança.</div>
+  </div>
+
+  <form class="ls-ai-form" id="lsAiForm">
+    <input class="ls-ai-input" id="lsAiInput" placeholder="Digite sua pergunta..." autocomplete="off" />
+    <button class="ls-ai-send" type="submit">Enviar</button>
+  </form>
+</div>
+
+<script>
+  const LS_AI_ENDPOINT = "https://ia.lstechia.com.br/chat";
+
+  const aiButton = document.getElementById("lsAiButton");
+  const aiPanel = document.getElementById("lsAiPanel");
+  const aiClose = document.getElementById("lsAiClose");
+  const aiForm = document.getElementById("lsAiForm");
+  const aiInput = document.getElementById("lsAiInput");
+  const aiMessages = document.getElementById("lsAiMessages");
+
+  function addAiMessage(text, type) {
+    const div = document.createElement("div");
+    div.className = "ls-ai-msg " + type;
+    div.textContent = text;
+    aiMessages.appendChild(div);
+    aiMessages.scrollTop = aiMessages.scrollHeight;
+    return div;
+  }
+
+  aiButton?.addEventListener("click", () => {
+    aiPanel.classList.toggle("open");
+  });
+
+  aiClose?.addEventListener("click", () => {
+    aiPanel.classList.remove("open");
+  });
+
+  setTimeout(() => {
+    if (!sessionStorage.getItem("ls_ai_seen")) {
+      aiPanel.classList.add("open");
+      sessionStorage.setItem("ls_ai_seen", "1");
+    }
+  }, 1400);
+
+  aiForm?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const message = aiInput.value.trim();
+    if (!message) return;
+
+    addAiMessage(message, "user");
+    aiInput.value = "";
+
+    const loading = addAiMessage("Pensando...", "bot");
+
+    try {
+      const response = await fetch(LS_AI_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message })
+      });
+
+      const data = await response.json();
+      loading.textContent = data.answer || "Não consegui responder agora.";
+    } catch (error) {
+      loading.textContent = "A IA está indisponível no momento. Fale pelo WhatsApp: +55 61 99241-1758.";
+    }
+  });
+</script>
+<!-- LS TECHIA AI WIDGET END -->
+
+</body>
+</html>
